@@ -1,0 +1,42 @@
+{
+  "extends": "./tsconfig.json", 
+  
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    // 🚀 NEU: Pfad-Aliase für '@/lib/utils'
+    "baseUrl": ".",
+    "paths": {
+      // Mapping für '@/lib/utils' und allgemeines '@/*'
+      "@/lib/utils": ["./src/lib/utils"], 
+      "@/*": ["./src/*"] 
+    },
+    // 🚀 ENDE NEU
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    // Hinweis: "erasableSyntaxOnly" ist eine Nicht-Standard-Option und könnte ebenfalls Fehler verursachen,
+    // wird aber hier beibehalten, da es in Ihrer ursprünglichen Config war.
+    "erasableSyntaxOnly": true, 
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  
+  "include": ["src"] 
+}
